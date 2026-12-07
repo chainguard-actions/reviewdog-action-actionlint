@@ -5,7 +5,6 @@ set -eu
 # Split a flags string into NUL-separated tokens honoring shell-style quoting
 # without evaluating anything (no command substitution / variable expansion).
 split_flags() {
-  printf '%s' "$1" | xargs -r true >/dev/null # fails on an unmatched quote
   printf '%s' "$1" | xargs -r sh -c 'printf "%s\0" "$@"' sh
 }
 
@@ -44,7 +43,7 @@ trap 'rm -f "${actionlint_out}"' EXIT
 # flag values containing spaces (e.g. -ignore="foo bar") survive intact.
 actionlint_args=()
 if [ -n "${INPUT_ACTIONLINT_FLAGS:-}" ]; then
-  printf '%s' "${INPUT_ACTIONLINT_FLAGS}" | xargs -r true >/dev/null
+  printf '%s' "${INPUT_ACTIONLINT_FLAGS}" | xargs -r true >/dev/null # fails on an unmatched quote
   while IFS= read -r -d '' t; do actionlint_args+=("$t"); done \
     < <(split_flags "${INPUT_ACTIONLINT_FLAGS}")
 fi
@@ -66,7 +65,7 @@ fi
 # values containing spaces (e.g. -diff="git diff main") survive intact.
 reviewdog_args=()
 if [ -n "${INPUT_REVIEWDOG_FLAGS:-}" ]; then
-  printf '%s' "${INPUT_REVIEWDOG_FLAGS}" | xargs -r true >/dev/null
+  printf '%s' "${INPUT_REVIEWDOG_FLAGS}" | xargs -r true >/dev/null # fails on an unmatched quote
   while IFS= read -r -d '' t; do reviewdog_args+=("$t"); done \
     < <(split_flags "${INPUT_REVIEWDOG_FLAGS}")
 fi
