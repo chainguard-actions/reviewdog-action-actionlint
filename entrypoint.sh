@@ -33,7 +33,7 @@ export REVIEWDOG_GITHUB_API_TOKEN="${INPUT_GITHUB_TOKEN}"
 actionlint_out="$(mktemp)"
 trap 'rm -f "${actionlint_out}"' EXIT
 
-# Split a flag string following shell quoting rules (without evaluating it)
+# Split flag strings following shell quoting rules (without evaluating them)
 # so that flag values containing spaces (e.g. -ignore="foo bar") survive intact.
 actionlint_flags=()
 if [ -n "${INPUT_ACTIONLINT_FLAGS:-}" ]; then
