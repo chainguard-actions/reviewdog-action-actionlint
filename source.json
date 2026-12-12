@@ -1,6 +1,11 @@
 {
   "owner": "reviewdog",
   "repo": "action-actionlint",
-  "version": "",
-  "url": "https://github.com/reviewdog/action-actionlint"
+  "version": "v1.85.1",
+  "commit_sha": "63472f129a96809089d4399247e62e489ab2d3ec",
+  "url": "https://github.com/reviewdog/action-actionlint",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2"
 }
